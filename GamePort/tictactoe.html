@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tic Tac Toe AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at top,#0f1b24,#000);
+  font-family:Segoe UI,Arial,sans-serif;
+  color:#fff;
+}
+.game{
+  background:#0c0f12;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 0 30px rgba(0,255,136,.2);
+  text-align:center;
+}
+h1{font-size:36px}
+h1 span{color:#1fd35a}
+.status{margin:15px 0;color:#9aa4ad}
+.board{
+  display:grid;
+  grid-template-columns:repeat(3,100px);
+  gap:10px;
+  justify-content:center;
+}
+.cell{
+  width:100px;
+  height:100px;
+  background:#111;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:48px;
+  cursor:pointer;
+}
+.cell.x{color:#1fd35a}
+.cell.o{color:#ff3b3b}
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  font-size:16px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#1fd35a;
+  color:#000;
+}
+@media(max-width:500px){
+  .board{grid-template-columns:repeat(3,80px)}
+  .cell{width:80px;height:80px;font-size:36px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+  <h1>TIC <span>TAC</span> TOE</h1>
+  <div class="status" id="status">Your turn (X)</div>
+  <div class="board" id="board"></div>
+  <button onclick="resetGame()">Restart</button>
+</div>
+
+<script>
+const boardEl = document.getElementById("board");
+const statusEl = document.getElementById("status");
+
+let board = Array(9).fill("");
+let gameOver = false;
+
+const winPatterns = [
+  [0,1,2],[3,4,5],[6,7,8],
+  [0,3,6],[1,4,7],[2,5,8],
+  [0,4,8],[2,4,6]
+];
+
+function createBoard(){
+  boardEl.innerHTML="";
+  board.forEach((_,i)=>{
+    const cell=document.createElement("div");
+    cell.className="cell";
+    cell.onclick=()=>playerMove(i,cell);
+    boardEl.appendChild(cell);
+  });
+}
+
+function playerMove(i,cell){
+  if(board[i]||gameOver) return;
+  board[i]="X";
+  cell.textContent="X";
+  cell.classList.add("x");
+
+  if(checkWin("X")){
+    statusEl.textContent="You Win! 🎉";
+    gameOver=true;
+    return;
+  }
+  if(isDraw()) return;
+
+  statusEl.textContent="Computer thinking...";
+  setTimeout(aiMove,400);
+}
+
+function aiMove(){
+  if(gameOver) return;
+
+  let move = findBestMove("O") ?? 
+             findBestMove("X") ?? 
+             board.findIndex(c=>c==="");
+
+  board[move]="O";
+  const cell=boardEl.children[move];
+  cell.textContent="O";
+  cell.classList.add("o");
+
+  if(checkWin("O")){
+    statusEl.textContent="Computer Wins 🤖";
+    gameOver=true;
+    return;
+  }
+  if(isDraw()) return;
+
+  statusEl.textContent="Your turn (X)";
+}
+
+function findBestMove(player){
+  for(let p of winPatterns){
+    const cells=p.map(i=>board[i]);
+    if(cells.filter(c=>c===player).length===2 &&
+       cells.includes("")){
+      return p[cells.indexOf("")];
+    }
+  }
+  return null;
+}
+
+function checkWin(player){
+  return winPatterns.some(p=>p.every(i=>board[i]===player));
+}
+
+function isDraw(){
+  if(board.every(c=>c)){
+    statusEl.textContent="It's a Draw!";
+    gameOver=true;
+    return true;
+  }
+  return false;
+}
+
+function resetGame(){
+  board=Array(9).fill("");
+  gameOver=false;
+  statusEl.textContent="Your turn (X)";
+  createBoard();
+}
+
+createBoard();
+</script>
+
+</body>
+</html>

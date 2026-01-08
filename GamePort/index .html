@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GAMEPORT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#050505,#111,#050505);
+  font-family:'Segoe UI',Arial;
+  color:white;
+  overflow:hidden;
+}
+
+/* HOME */
+#home{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+h1{
+  font-size:56px;
+  letter-spacing:4px;
+  margin-bottom:40px;
+  text-shadow:0 0 20px #0ff;
+}
+
+/* GAME CARDS */
+.menu{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.card{
+  width:220px;
+  height:140px;
+  background:rgba(255,255,255,0.08);
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-size:20px;
+  cursor:pointer;
+  backdrop-filter:blur(10px);
+  transition:0.3s;
+  box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.card span{
+  font-size:40px;
+  margin-bottom:10px;
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 0 30px #0ff;
+}
+
+/* GAME FRAME */
+#gameFrame{
+  width:100vw;
+  height:100vh;
+  border:none;
+  display:none;
+}
+
+/* EXIT */
+#exitBtn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  padding:10px 18px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  background:#ff2e2e;
+  color:white;
+  cursor:pointer;
+  display:none;
+  z-index:999;
+}
+#exitBtn:hover{ background:#ff5555; }
+</style>
+</head>
+
+<body>
+
+<div id="home">
+  <h1>🎮 GAMEPORT</h1>
+
+  <div class="menu">
+    <div class="card" onclick="openGame('cricket.html')">
+      <span>🏏</span>
+      Cricket
+    </div>
+
+    <div class="card" onclick="openGame('memory.html')">
+      <span>🏎️</span>
+      Memory Racing
+    </div>
+
+    <div class="card" onclick="openGame('tictactoe.html')">
+      <span>❌⭕</span>
+      Tic Tac Toe
+    </div>
+  </div>
+</div>
+
+<button id="exitBtn" onclick="exitGame()">❌ Exit</button>
+
+<iframe id="gameFrame"></iframe>
+
+<script>
+function openGame(game){
+  document.getElementById("home").style.display="none";
+  const frame=document.getElementById("gameFrame");
+  frame.src=game;
+  frame.style.display="block";
+  document.getElementById("exitBtn").style.display="block";
+}
+
+function exitGame(){
+  const frame=document.getElementById("gameFrame");
+  frame.src="";
+  frame.style.display="none";
+  document.getElementById("home").style.display="flex";
+  document.getElementById("exitBtn").style.display="none";
+}
+</script>
+
+</body>
+</html>
